@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV – Alejandro Vega | Desarrollador Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #0e0f11;
+      --surface:  #161719;
+      --border:   #272829;
+      --accent:   #c8ff57;
+      --accent2:  #57c8ff;
+      --muted:    #6b7280;
+      --text:     #e8e9ea;
+      --text-dim: #9aa0a6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────────── */
+    .cv {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      animation: fadeIn .6s ease both;
+    }
+
+    @keyframes fadeIn { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }
+
+    /* ─── SIDEBAR ─────────────────────────────────────── */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e2b1a 0%, #162026 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+    .avatar::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px dashed var(--accent);
+      opacity: .35;
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg) } }
+
+    .name-block h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+    }
+    .name-block h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .name-block .role {
+      margin-top: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'DM Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .contact-list { display: flex; flex-direction: column; gap: 8px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .82rem;
+      color: var(--text-dim);
+    }
+    .contact-item svg { flex-shrink: 0; color: var(--accent); }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--text-dim);
+      transition: border-color .2s, color .2s;
+    }
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+    .tag.highlight { border-color: var(--accent); color: var(--accent); }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .82rem;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+    .lang-row span:last-child {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      color: var(--accent2);
+    }
+    .lang-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 14px; }
+    .lang-bar-fill { height: 100%; border-radius: 2px; background: var(--accent2); }
+
+    /* ─── MAIN ─────────────────────────────────────── */
+    .main {
+      background: var(--bg);
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* summary */
+    .summary p {
+      font-size: .9rem;
+      line-height: 1.7;
+      color: var(--text-dim);
+    }
+    .summary p strong { color: var(--text); font-weight: 500; }
+
+    /* experience */
+    .exp-item { margin-bottom: 24px; }
+    .exp-item:last-child { margin-bottom: 0; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .exp-title {
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .exp-company {
+      font-family: 'DM Mono', monospace;
+      font-size: .7rem;
+      color: var(--accent);
+    }
+    .exp-date {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .exp-body {
+      font-size: .85rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+      margin-top: 4px;
+    }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .exp-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: .62rem;
+      padding: 2px 7px;
+      background: #161c10;
+      border: 1px solid #2a3a1a;
+      border-radius: 2px;
+      color: var(--accent);
+    }
+
+    /* projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 18px;
+      transition: border-color .2s;
+    }
+    .project-card:hover { border-color: var(--accent); }
+    .project-card h3 {
+      font-size: .88rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .project-card p {
+      font-size: .78rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .project-card .proj-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+    .project-card .proj-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: .6rem;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--accent2);
+    }
+
+    /* education */
+    .edu-item { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-left h3 { font-size: .9rem; font-weight: 500; }
+    .edu-left span { font-size: .78rem; color: var(--muted); }
+    .edu-date {
+      font-family: 'DM Mono', monospace;
+      font-size: .68rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 640px) {
+      .cv { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="cv">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="avatar-wrap">
+      <div class="avatar">AV</div>
+    </div>
+
+    <div class="name-block">
+      <h1>Alejandro<br/><em>Vega</em></h1>
+      <p class="role">Desarrollador Web</p>
+    </div>
+
+    <div>
+      <p class="section-title">Contacto</p>
+      <ul class="contact-list">
+        <li class="contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          a.vega@dev.io
+        </li>
+        <li class="contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 013 8.18 2 2 0 014.11 6l1.27-.85a2 2 0 012.11.07l2.14 1.6a1 1 0 01.22 1.33A16 16 0 0011 10.5a16 16 0 002.23 2.37 1 1 0 001.33.22l1.6-2.14a2 2 0 012.11-.07l1.27.85a2 2 0 011.47 1.84z"/></svg>
+          +54 11 3456-7890
+        </li>
+        <li class="contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Buenos Aires, AR
+        </li>
+        <li class="contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          github.com/avega-dev
+        </li>
+        <li class="contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          linkedin.com/in/avega
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="section-title">Stack Principal</p>
+      <div class="tag-cloud">
+        <span class="tag highlight">React</span>
+        <span class="tag highlight">TypeScript</span>
+        <span class="tag highlight">Node.js</span>
+        <span class="tag">Next.js</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Docker</span>
+        <span class="tag">AWS</span>
+        <span class="tag">GraphQL</span>
+        <span class="tag">Redis</span>
+        <span class="tag">Git</span>
+        <span class="tag">CSS / Tailwind</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Jest</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-title">Idiomas</p>
+
+      <div class="lang-row"><span>Español</span><span>Nativo</span></div>
+      <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
+
+      <div class="lang-row"><span>Inglés</span><span>B2 – Avanzado</span></div>
+      <div class="lang-bar"><div class="lang-bar-fill" style="width:78%"></div></div>
+
+      <div class="lang-row"><span>Portugués</span><span>A2 – Básico</span></div>
+      <div class="lang-bar" style="margin-bottom:0"><div class="lang-bar-fill" style="width:28%"></div></div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Summary -->
+    <div class="section summary">
+      <h2>Perfil</h2>
+      <p>Desarrollador web full-stack con <strong>6+ años de experiencia</strong> construyendo productos digitales escalables. Especializado en ecosistemas <strong>React / Node.js</strong> con fuerte orientación a la calidad de código, rendimiento y buenas prácticas de arquitectura. Disfruto resolver problemas complejos y colaborar con equipos multidisciplinarios para llevar ideas desde el concepto hasta producción.</p>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <h2>Experiencia</h2>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">Senior Frontend Developer</span>
+            <span class="exp-company"> · Fintech Labs</span>
+          </div>
+          <span class="exp-date">Mar 2022 – Actualidad</span>
+        </div>
+        <p class="exp-body">
+          Lideré la migración de una SPA legacy en AngularJS a React 18 con TypeScript, reduciendo el tiempo de carga inicial en un 62%. Implementé micro-frontends con Module Federation y establecí la guía de estilo y testing del equipo (Jest + Playwright). Mentoreé a 3 desarrolladores junior.
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag">React 18</span>
+          <span class="exp-tag">TypeScript</span>
+          <span class="exp-tag">Module Federation</span>
+          <span class="exp-tag">Jest</span>
+          <span class="exp-tag">Playwright</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">Full-Stack Developer</span>
+            <span class="exp-company"> · Agencia Digital Crea</span>
+          </div>
+          <span class="exp-date">Ene 2020 – Feb 2022</span>
+        </div>
+        <p class="exp-body">
+          Desarrollo end-to-end de plataformas e-commerce y dashboards analíticos para clientes en LATAM. Backend con Express y PostgreSQL; frontend con Next.js. Integración de pasarelas de pago (MercadoPago, Stripe) y automatización de despliegues con GitHub Actions + AWS ECS.
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag">Next.js</span>
+          <span class="exp-tag">Node.js</span>
+          <span class="exp-tag">PostgreSQL</span>
+          <span class="exp-tag">AWS ECS</span>
+          <span class="exp-tag">Stripe</span>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div>
+            <span class="exp-title">Junior Web Developer</span>
+            <span class="exp-company"> · Consultora TechVision</span>
+          </div>
+          <span class="exp-date">Jun 2018 – Dic 2019</span>
+        </div>
+        <p class="exp-body">
+          Desarrollo y mantenimiento de sitios corporativos y landing pages. Primeras experiencias con APIs REST, CSS responsivo y control de versiones en equipo.
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag">JavaScript</span>
+          <span class="exp-tag">HTML/CSS</span>
+          <span class="exp-tag">Vue 2</span>
+          <span class="exp-tag">Git</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="section">
+      <h2>Proyectos Destacados</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>OpenBudget</h3>
+          <p>App de gestión financiera personal. PWA con sincronización offline y gráficos interactivos. +2 k usuarios activos.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">React</span>
+            <span class="proj-tag">IndexedDB</span>
+            <span class="proj-tag">Chart.js</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3>DevBlog CLI</h3>
+          <p>Generador de sitios estáticos orientado a desarrolladores con soporte MDX, dark mode y Lighthouse score 100.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Node.js</span>
+            <span class="proj-tag">MDX</span>
+            <span class="proj-tag">Vite</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3>API Gateway OSS</h3>
+          <p>Middleware de routing, rate-limiting y auth JWT publicado en npm. +800 descargas semanales.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Express</span>
+            <span class="proj-tag">Redis</span>
+            <span class="proj-tag">JWT</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3>PairCode</h3>
+          <p>Editor colaborativo en tiempo real tipo VSCode in-browser con ejecución de código segura.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">WebSockets</span>
+            <span class="proj-tag">Docker</span>
+            <span class="proj-tag">Monaco</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <h2>Formación</h2>
+      <div class="edu-item">
+        <div class="edu-left">
+          <h3>Lic. en Sistemas de Información</h3>
+          <span>Universidad de Buenos Aires (UBA)</span>
+        </div>
+        <span class="edu-date">2014 – 2019</span>
+      </div>
+      <div class="edu-item">
+        <div class="edu-left">
+          <h3>AWS Certified Developer – Associate</h3>
+          <span>Amazon Web Services</span>
+        </div>
+        <span class="edu-date">2023</span>
+      </div>
+      <div class="edu-item">
+        <div class="edu-left">
+          <h3>Meta Frontend Developer Certificate</h3>
+          <span>Coursera / Meta</span>
+        </div>
+        <span class="edu-date">2021</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
